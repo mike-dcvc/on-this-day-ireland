@@ -116,8 +116,28 @@ function renderBackToToday() {
   eventsEl.append(link);
 }
 
+// The date picker. The browser's date box needs a full date (YYYY-MM-DD),
+// but we only care about the month and day, so we add this year to show it
+// and drop the year again when the form is sent.
+function setUpDatePicker(key) {
+  const form = document.getElementById("date-picker");
+  const input = document.getElementById("date-input");
+
+  input.value = `${new Date().getFullYear()}-${key}`;
+  // 29 February is not a real date this year: fall back to 2024, a leap year.
+  if (input.value === "") input.value = `2024-${key}`;
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault(); // stop the browser sending the form itself
+    if (!input.value) return;
+    const pickedKey = input.value.slice(5); // "2026-12-18" becomes "12-18"
+    window.location.search = `?date=${pickedKey}`; // reuse ?date=MM-DD
+  });
+}
+
 async function start() {
   const { key, isToday } = chosenDay();
+  setUpDatePicker(key);
   const label = formatDay(keyToDate(key));
   headingEl.textContent = isToday ? `Today, ${label}` : label;
   document.title = `${label}: On this day in Irish history`;
