@@ -117,3 +117,40 @@ a {
 .message p {
   margin: 0;
 }
+
+/* Random event button */
+
+.random {
+  margin-top: 2rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+#random-button {
+  min-height: 2.75rem; /* big enough to tap on a phone */
+  padding: 0.625rem 1.25rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#random-button:hover {
+  filter: brightness(1.1);
+}
+
+#random-button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+#random-button[hidden] {
+  display: none;
+}
+
+.day-link {
+  margin-left: 1rem;
+}
