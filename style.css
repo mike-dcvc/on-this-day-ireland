@@ -1,0 +1,119 @@
+/* Mobile first: one column, comfortable tap targets, readable text. */
+
+:root {
+  --bg: #f7f5ef;
+  --card: #ffffff;
+  --text: #1d2420;
+  --muted: #5b6660;
+  --accent: #16794c;
+  --border: #dcdcd3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0.25rem 0 1.5rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.event-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.event {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.event-year {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.event h2 {
+  margin: 0.125rem 0 0.375rem;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+
+.event p {
+  margin: 0 0 0.5rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+.source {
+  font-size: 0.9375rem;
+}
+
+.message {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.message a {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0;
+  font-weight: 600;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.5rem 0;
+}
+
+@media (min-width: 40rem) {
+  main {
+    padding-top: 3rem;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+}
+
+.message p {
+  margin: 0;
+}
