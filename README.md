@@ -8,6 +8,7 @@ Plain HTML, CSS and JavaScript, with no framework and no build step.
 - `index.html`: the page
 - `style.css`: the styles (mobile first)
 - `app.js`: loads the events and shows the right day
+- `theme.js`: dark mode (follows your device setting, and the button at the top switches it)
 - `events.json`: the events data
 
 ## Running it
