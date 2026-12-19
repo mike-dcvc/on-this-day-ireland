@@ -133,6 +133,52 @@ function setUpDatePicker(key) {
     const pickedKey = input.value.slice(5); // "2026-12-18" becomes "12-18"
     window.location.search = `?date=${pickedKey}`; // reuse ?date=MM-DD
   });
+// Random event button: picks any event from events.json, from any day,
+// and shows it under the button with a link to that whole day.
+function setUpRandomButton(events) {
+  const button = document.getElementById("random-button");
+  const box = document.getElementById("random-event");
+  let lastPick = null;
+
+  button.addEventListener("click", () => {
+    // Pick a random position in the list. Try again if it is the same
+    // event as last time, so each click shows something new.
+    let pick;
+    do {
+      pick = events[Math.floor(Math.random() * events.length)];
+    } while (pick === lastPick && events.length > 1);
+    lastPick = pick;
+
+    const card = document.createElement("article");
+    card.className = "event";
+
+    const when = document.createElement("p");
+    when.className = "event-year";
+    when.textContent = `${formatDay(keyToDate(pick.date))} ${pick.year}`;
+
+    const title = document.createElement("h2");
+    title.textContent = pick.title;
+
+    const summary = document.createElement("p");
+    summary.textContent = pick.summary;
+
+    const source = document.createElement("a");
+    source.className = "source";
+    source.href = pick.source;
+    source.textContent = "Source";
+    source.rel = "noopener";
+
+    const dayLinkEl = document.createElement("a");
+    dayLinkEl.className = "source day-link";
+    dayLinkEl.href = dayLink(pick.date);
+    dayLinkEl.textContent = "See all events on this day";
+
+    card.append(when, title, summary, source, dayLinkEl);
+    box.replaceChildren(card);
+  });
+
+  // The button stays hidden until the events have loaded.
+  button.hidden = false;
 }
 
 async function start() {
@@ -169,6 +215,8 @@ async function start() {
   }
 
   if (!isToday) renderBackToToday();
+
+  setUpRandomButton(events);
 }
 
 start();
