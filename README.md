@@ -22,8 +22,11 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000> in your browser.
 
-To see a day other than today, add `?date=MM-DD` to the address, for example
+To see a day other than today, use the "Pick a day" box at the top of the page, or add `?date=MM-DD` to the address, for example
 <http://localhost:8000/?date=12-18>.
+
+The "Show me a random event" button under the list picks any event from `events.json`, from any day,
+and links to the full list for that day.
 
 ## The events data
 

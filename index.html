@@ -14,9 +14,20 @@
     <header>
       <p class="kicker">On this day in Irish history</p>
       <h1 id="day-heading">Loading…</h1>
+
+      <form id="date-picker" class="date-picker">
+        <label for="date-input">Pick a day</label>
+        <input type="date" id="date-input" required>
+        <button type="submit">Show</button>
+      </form>
     </header>
 
     <section id="events" aria-live="polite"></section>
+
+    <section class="random">
+      <button id="random-button" type="button" hidden>Show me a random event</button>
+      <div id="random-event" aria-live="polite"></div>
+    </section>
   </main>
 
   <script src="app.js"></script>

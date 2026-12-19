@@ -43,6 +43,43 @@ h1 {
   line-height: 1.2;
 }
 
+/* Date picker: label on its own line, then the date box and button side by side. */
+.date-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: -0.5rem 0 1.5rem;
+}
+
+.date-picker label {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.date-picker input,
+.date-picker button {
+  min-height: 2.75rem; /* big enough to tap on a phone */
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.date-picker input {
+  background: var(--card);
+  color: var(--text);
+}
+
+.date-picker button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .event-list {
   list-style: none;
   margin: 0;
@@ -152,4 +189,40 @@ a {
 .theme-toggle:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+/* Random event button */
+
+.random {
+  margin-top: 2rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+#random-button {
+  min-height: 2.75rem; /* big enough to tap on a phone */
+  padding: 0.625rem 1.25rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#random-button:hover {
+  filter: brightness(1.1);
+}
+
+#random-button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+#random-button[hidden] {
+  display: none;
+}
+
+.day-link {
+  margin-left: 1rem;
 }
